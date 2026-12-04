@@ -98,7 +98,8 @@ cat > "$R/bin/rizz-guard" <<'SH'
 #!/usr/bin/env bash
 FLAG=/opt/rizz/state/paused
 AVAIL=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
-BUILDING=0; pgrep -f 'Runner.Worker|GradleDaemon|gradlew' >/dev/null && BUILDING=1
+# A build is running only while a GitHub runner job is active (idle Gradle helpers left behind don't count).
+BUILDING=0; pgrep -f 'Runner.Worker' >/dev/null && BUILDING=1
 if [ "$AVAIL" -lt 800 ]; then
   if systemctl is-active -q rizz.service || systemctl is-active -q rizz-ngrok.service; then
     systemctl stop rizz.service rizz-ngrok.service
@@ -106,7 +107,7 @@ if [ "$AVAIL" -lt 800 ]; then
   fi
   exit 0
 fi
-if [ -f "$FLAG" ] && [ "$BUILDING" = 0 ] && [ "$AVAIL" -gt 1500 ]; then
+if [ -f "$FLAG" ] && [ "$BUILDING" = 0 ] && [ "$AVAIL" -gt 1000 ]; then
   rm -f "$FLAG"; systemctl start rizz-ngrok.service rizz.service
   logger -t rizz-guard "Rizz started again (${AVAIL} MB RAM free, no build running)"
 fi
