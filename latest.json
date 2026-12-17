@@ -1,0 +1,23 @@
+{
+  "version": "1.0.6",
+  "versionCode": 6,
+  "apk": "rizz.apk",
+  "size": 82814959,
+  "sha256": "392546a815e866bb5ebf12f530bacdb487b20d4a48b4e0b487dc86248bffbcfa",
+  "apks": {
+    "arm64": {
+      "file": "rizz-arm64.apk",
+      "size": 82814959,
+      "sha256": "392546a815e866bb5ebf12f530bacdb487b20d4a48b4e0b487dc86248bffbcfa"
+    },
+    "armv7": {
+      "file": "rizz-armv7.apk",
+      "size": 81732237,
+      "sha256": "889a82964e121009fa4f4c777d6da2b5f53f9c76baf1ac06b36042bb80e73023"
+    }
+  },
+  "notes": "Ads, slow dating (5 open chats), keep or let go, conversation helper, optional personality test, more filters",
+  "notesFa": "تبلیغات، آشنایی آرام (۵ گفتگوی باز)، نگه دار یا آزاد کن، دستیار گفتگو، تست شخصیت اختیاری، فیلترهای بیشتر",
+  "minVersion": "1.0.6",
+  "published": "2026-12-17T18:27:35.785353Z"
+}
